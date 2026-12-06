@@ -4,7 +4,20 @@ cc_library_headers {
     export_include_dirs: ["inc"],
 }
 
-cc_library_shared {
+soong_config_module_type {
+    name: "peripheral_state_utils_shared_library",
+    module_type: "cc_library_shared",
+    config_namespace: "qtiaudio",
+    bool_variables: ["use_prebuilt_peripheral_state_utils"],
+    properties: ["installable"],
+}
+
+peripheral_state_utils_shared_library {
     name: "libPeripheralStateUtils",
     vendor: true,
+    soong_config_variables: {
+        use_prebuilt_peripheral_state_utils: {
+            installable: false,
+        },
+    },
 }
